@@ -1,0 +1,10 @@
+# Prompts
+
+Prompts used to build this application with Claude, in order.
+
+1. Building a small fullstack application: a simple frontend (with react and typescript) and a Node.js and Express backend.  Use SQLite database.  Handle Person information: name, address
+   Functions by button: Add new person, get one person, get all persons, update person , delete person.
+2. Add application desription "Modern Software and Application Development course training app to readme.md
+3. Do audit for application
+4. Fix dependency issue in frontend
+5. Create PROMTS.md and add prompts to it
