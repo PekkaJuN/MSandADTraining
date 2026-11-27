@@ -1,20 +1,35 @@
+/**
+ * Person Manager — single-page UI for basic CRUD operations on persons.
+ *
+ * The form holds three controlled inputs (ID, name, address). Buttons call the
+ * backend through `api.ts`; results are shown in a table and a status message.
+ * Clicking a table row copies that person into the form for editing/deleting.
+ */
 import { useState } from 'react';
 import type { Person } from './types';
 import * as api from './api';
 
 export default function App() {
+  // Form field values. `id` is kept as a string because it is bound to a text input.
   const [id, setId] = useState('');
   const [name, setName] = useState('');
   const [address, setAddress] = useState('');
+  // Persons currently shown in the results table.
   const [persons, setPersons] = useState<Person[]>([]);
+  // Status line shown under the buttons; `isError` switches it to error styling.
   const [message, setMessage] = useState('');
   const [isError, setIsError] = useState(false);
 
+  /** Displays a status message (success by default, error when `error` is true). */
   const show = (msg: string, error = false) => {
     setMessage(msg);
     setIsError(error);
   };
 
+  /**
+   * Validates the ID field and returns it as a positive integer.
+   * Shows an error message and returns null if the field is empty or invalid.
+   */
   const parsedId = (): number | null => {
     const n = Number(id);
     if (!id || !Number.isInteger(n) || n <= 0) {
@@ -24,6 +39,7 @@ export default function App() {
     return n;
   };
 
+  /** Runs an async action and reports any thrown error in the status message. */
   const run = async (action: () => Promise<void>) => {
     try {
       await action();
@@ -32,6 +48,7 @@ export default function App() {
     }
   };
 
+  /** Creates a new person from the name/address fields, then puts the new ID into the form. */
   const handleAdd = () =>
     run(async () => {
       const p = await api.addPerson(name, address);
@@ -40,6 +57,7 @@ export default function App() {
       await refreshList();
     });
 
+  /** Loads the person with the entered ID into the form and shows only that row in the table. */
   const handleGetOne = () =>
     run(async () => {
       const n = parsedId();
@@ -51,8 +69,10 @@ export default function App() {
       show(`Found person ${p.id}`);
     });
 
+  /** Reloads the full person list into the table without changing the status message. */
   const refreshList = async () => setPersons(await api.getAllPersons());
 
+  /** Fetches all persons and reports how many were found. */
   const handleGetAll = () =>
     run(async () => {
       const all = await api.getAllPersons();
@@ -60,6 +80,7 @@ export default function App() {
       show(`${all.length} person(s) found`);
     });
 
+  /** Saves the current name/address to the person with the entered ID. */
   const handleUpdate = () =>
     run(async () => {
       const n = parsedId();
@@ -69,6 +90,7 @@ export default function App() {
       await refreshList();
     });
 
+  /** Deletes the person with the entered ID after a browser confirmation, then clears the form. */
   const handleDelete = () =>
     run(async () => {
       const n = parsedId();
@@ -82,6 +104,7 @@ export default function App() {
       await refreshList();
     });
 
+  /** Copies a clicked table row into the form so it can be updated or deleted. */
   const selectRow = (p: Person) => {
     setId(String(p.id));
     setName(p.name);
@@ -92,6 +115,7 @@ export default function App() {
     <div className="container">
       <h1>Person Manager</h1>
 
+      {/* Input fields (controlled components bound to state above) */}
       <div className="form">
         <label>
           ID <small>(for get / update / delete)</small>
@@ -107,6 +131,7 @@ export default function App() {
         </label>
       </div>
 
+      {/* CRUD action buttons */}
       <div className="buttons">
         <button onClick={handleAdd}>Add new person</button>
         <button onClick={handleGetOne}>Get one person</button>
@@ -115,8 +140,10 @@ export default function App() {
         <button className="danger" onClick={handleDelete}>Delete person</button>
       </div>
 
+      {/* Status message, shown only when there is something to report */}
       {message && <p className={isError ? 'msg error' : 'msg'}>{message}</p>}
 
+      {/* Results table; hidden when empty. Rows are clickable to select a person. */}
       {persons.length > 0 && (
         <table>
           <thead>

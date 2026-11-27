@@ -10,3 +10,5 @@ Prompts used to build this application with Claude, in order.
 5. Create PROMTS.md and add prompts to it
 6. Create architecture.md to docs folder
 7. Update PROMPTS.md
+8. Create code comments to src folder files in frontend
+9. Add code comments to server.js and db.js in backend
