@@ -18,7 +18,7 @@ Frontend (port 5173), in a second terminal:
     npm install
     npm run dev
 
-Open http://localhost:5173. The database file `backend/persons.db` is created on first start.
+Open http://localhost:5173. The database file `backend/db/persons.db` is created on first start.
 
 ## API
 

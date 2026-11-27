@@ -8,14 +8,14 @@ Person Manager is a Modern Software and Application Development course training 
 flowchart LR
     U[User / Browser] -->|http://localhost:5173| FE[Frontend<br/>React + TypeScript<br/>Vite dev server]
     FE -->|/api/* proxied| BE[Backend<br/>Node.js + Express<br/>port 3001]
-    BE -->|SQL via better-sqlite3| DB[(SQLite<br/>backend/persons.db)]
+    BE -->|SQL via better-sqlite3| DB[(SQLite<br/>backend/db/persons.db)]
 ```
 
 | Tier | Technology | Location | Port |
 |------|------------|----------|------|
 | Presentation | React 18, TypeScript, Vite 8 | `frontend/` | 5173 |
 | Application / API | Node.js, Express 4 | `backend/` | 3001 |
-| Data | SQLite (better-sqlite3) | `backend/persons.db` | – (file) |
+| Data | SQLite (better-sqlite3) | `backend/db/persons.db` | – (file) |
 
 ## Folder structure
 
@@ -52,7 +52,7 @@ MSandADTraining/
 ## Backend
 
 - **`server.js`** creates the Express app with `express.json()` body parsing and `cors()`, validates input (`name` and `address` required, trimmed), and defines the REST endpoints.
-- **`db.js`** opens `persons.db` next to the source file with better-sqlite3 (synchronous API) and creates the table on startup.
+- **`db.js`** opens `db/persons.db` (creating the `db` folder if needed) with better-sqlite3 (synchronous API) and creates the table on startup.
 - All SQL uses prepared statements with `?` parameters, which prevents SQL injection.
 
 ### REST API

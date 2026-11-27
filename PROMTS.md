@@ -12,3 +12,5 @@ Prompts used to build this application with Claude, in order.
 7. Update PROMPTS.md
 8. Create code comments to src folder files in frontend
 9. Add code comments to server.js and db.js in backend
+10. Move person.db to db folder
+ 
